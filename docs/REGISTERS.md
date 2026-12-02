@@ -166,7 +166,11 @@ In Modbus RTU these correspond to `2000 + index`. Most of these values are alrea
 |         **22** |    2023 (`2022`) | `__tczerpni`       | `0.1 °C` | Extract air temperature                                                             |
 |         **23** |    2024 (`2023`) | `__rt_t_wywiewu`   | `0.1 °C` | Exhaust air temperature                                                             |
 |         **24** |    2025 (`2024`) | `__rt_t_wyrzutni`  | `0.1 °C` | Auxiliary temperature                                                               |
-|     **25..45** |       2026..2046 | —                  | —        | Pressure switch, defrost, heaters, filter status, fan speeds `%`, gear, bypass, GHE |
+|     **25..28** |       2026..2029 | —                  | —        | Pressure switch, defrost, secondary heater active, airing                           |
+|         **29** |    2030 (`2029`) | —                  | —        | Pre-heater active (passively broadcast in `E4 21` from `99`, `f[27]` bit `0x04`)    |
+|     **30..31** |       2031..2032 | —                  | —        | Cooler active, dirty filter                                                         |
+|         **32** |    2033 (`2032`) | `__rt_moc_nag_wst` | `%`      | Current pre-heater power (passively broadcast in `E4 21` from `99`, `f[23]`)        |
+|     **33..45** |       2034..2046 | —                  | —        | Secondary heater power `%`, fan speeds `%`, gear, bypass, GHE, alarm, AO3           |
 |     **46, 47** |       2047, 2048 | —                  | `0.1 °C` | EX4 expansion module temperatures T1, T2                                            |
 | **48, 49, 54** | 2049, 2050, 2055 | `__rt_a4_t5..t7`   | `0.1 °C` | AERO 4 temperatures T5, T6, T7                                                      |
 |         **50** |    2051 (`2050`) | `__rt_akt_moc_ahu` | `%`      | Current AHU power                                                                   |

@@ -50,6 +50,7 @@ class AwentaAurosComponent : public Component, public uart::UARTDevice {
   SUB_SENSOR(intake_temperature)
   SUB_SENSOR(supply_temperature)
   SUB_SENSOR(preheater_temperature)
+  SUB_SENSOR(preheater_power)
   SUB_SENSOR(supply_target_temperature)
   SUB_SENSOR(exhaust_temperature)
   SUB_SENSOR(extract_temperature)
@@ -82,6 +83,7 @@ class AwentaAurosComponent : public Component, public uart::UARTDevice {
 #ifdef USE_BINARY_SENSOR
   SUB_BINARY_SENSOR(cooling_demand)
   SUB_BINARY_SENSOR(bypass_position)
+  SUB_BINARY_SENSOR(preheater_active)
   SUB_BINARY_SENSOR(schedule_mode)
   SUB_BINARY_SENSOR(config_airing)
   SUB_BINARY_SENSOR(config_away)

@@ -23,6 +23,7 @@ CONF_ROOM_HUMIDITY = "room_humidity"
 CONF_INTAKE_TEMPERATURE = "intake_temperature"
 CONF_SUPPLY_TEMPERATURE = "supply_temperature"
 CONF_PREHEATER_TEMPERATURE = "preheater_temperature"
+CONF_PREHEATER_POWER = "preheater_power"
 CONF_SUPPLY_TARGET_TEMPERATURE = "supply_target_temperature"
 CONF_EXHAUST_TEMPERATURE = "exhaust_temperature"
 CONF_EXTRACT_TEMPERATURE = "extract_temperature"
@@ -120,6 +121,12 @@ CONFIG_SCHEMA = cv.Schema(
         cv.Optional(CONF_INTAKE_TEMPERATURE): _temp_schema("mdi:home-import-outline"),
         cv.Optional(CONF_SUPPLY_TEMPERATURE): _temp_schema("mdi:thermometer-chevron-down"),
         cv.Optional(CONF_PREHEATER_TEMPERATURE): _temp_schema("mdi:heating-coil"),
+        cv.Optional(CONF_PREHEATER_POWER): sensor.sensor_schema(
+            unit_of_measurement=UNIT_PERCENT,
+            accuracy_decimals=0,
+            state_class=STATE_CLASS_MEASUREMENT,
+            icon="mdi:heating-coil",
+        ),
         cv.Optional(CONF_SUPPLY_TARGET_TEMPERATURE): _temp_schema("mdi:thermometer-auto"),
         cv.Optional(CONF_EXHAUST_TEMPERATURE): _temp_schema("mdi:home-export-outline"),
         cv.Optional(CONF_EXTRACT_TEMPERATURE): _temp_schema("mdi:thermometer-chevron-up"),
@@ -178,6 +185,7 @@ async def to_code(config: ConfigType) -> None:
         CONF_INTAKE_TEMPERATURE,
         CONF_SUPPLY_TEMPERATURE,
         CONF_PREHEATER_TEMPERATURE,
+        CONF_PREHEATER_POWER,
         CONF_SUPPLY_TARGET_TEMPERATURE,
         CONF_EXHAUST_TEMPERATURE,
         CONF_EXTRACT_TEMPERATURE,

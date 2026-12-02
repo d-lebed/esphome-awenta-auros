@@ -269,6 +269,8 @@ binary_sensor:
       name: "Cooling Demand"
     bypass_position:
       name: "Bypass Position" # Active when bypass damper is open
+    preheater_active:
+      name: "Preheater Active" # Active when pre-heater is currently heating (E4 21 f[27] & 0x04)
     schedule_mode:
       name: "Schedule Mode" # Active when panel runs on time-zone schedule (Schedule or Party)
     config_airing:
@@ -302,6 +304,8 @@ sensor:
       name: "Supply Temperature"
     preheater_temperature:
       name: "Preheater Temperature"
+    preheater_power:
+      name: "Preheater Power" # Current pre-heater modulation power (0..100 %, E4 21 f[23])
     supply_target_temperature:
       name: "Supply Target Temperature"
     exhaust_temperature:

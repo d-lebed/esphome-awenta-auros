@@ -297,8 +297,10 @@ void AwentaAurosComponent::handle_aero_status_(const std::vector<uint8_t> &rx_bu
   this->publish_efficiency_sensors_();
 
   uint8_t target_fan_speed = rx_buffer[22];
+  uint8_t preheater_power = rx_buffer[23];
   uint8_t intake_fan_speed = rx_buffer[25];
   uint8_t exhaust_fan_speed = rx_buffer[26];
+  bool preheater_active = (rx_buffer[27] & 0x04) != 0;
   uint8_t bypass_pos = rx_buffer[28];
 
 #ifdef USE_SENSOR
@@ -308,6 +310,8 @@ void AwentaAurosComponent::handle_aero_status_(const std::vector<uint8_t> &rx_bu
     this->supply_temperature_sensor_->publish_state(supply_temp);
   if (this->preheater_temperature_sensor_ != nullptr)
     this->preheater_temperature_sensor_->publish_state(preheater_temp);
+  if (this->preheater_power_sensor_ != nullptr)
+    this->preheater_power_sensor_->publish_state(preheater_power);
   if (this->target_fan_speed_sensor_ != nullptr)
     this->target_fan_speed_sensor_->publish_state(target_fan_speed);
   if (this->intake_fan_speed_sensor_ != nullptr)
@@ -322,12 +326,15 @@ void AwentaAurosComponent::handle_aero_status_(const std::vector<uint8_t> &rx_bu
   if (this->bypass_position_binary_sensor_ != nullptr) {
     this->bypass_position_binary_sensor_->publish_state((bypass_pos & 0x20) != 0);
   }
+  if (this->preheater_active_binary_sensor_ != nullptr) {
+    this->preheater_active_binary_sensor_->publish_state(preheater_active);
+  }
 #endif
 
   ESP_LOGD(TAG,
-           "Unparsed aero status bytes: [6..9]=%02X %02X %02X %02X [16..17]=%02X %02X [20..21]=%02X %02X [23..24]=%02X %02X [27]=%02X",
+           "Unparsed aero status bytes: [6..9]=%02X %02X %02X %02X [16..17]=%02X %02X [20..21]=%02X %02X [24]=%02X",
            rx_buffer[6], rx_buffer[7], rx_buffer[8], rx_buffer[9], rx_buffer[16], rx_buffer[17],
-           rx_buffer[20], rx_buffer[21], rx_buffer[23], rx_buffer[24], rx_buffer[27]);
+           rx_buffer[20], rx_buffer[21], rx_buffer[24]);
 }
 
 void AwentaAurosComponent::handle_aero_secondary_(const std::vector<uint8_t> &rx_buffer) {

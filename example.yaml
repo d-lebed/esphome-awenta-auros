@@ -120,6 +120,8 @@ binary_sensor:
       name: "Cooling Demand"
     bypass_position:
       name: "Bypass Position"
+    preheater_active:
+      name: "Preheater Active"
     schedule_mode:
       name: "Schedule Mode"
     config_airing:
@@ -145,6 +147,8 @@ sensor:
       name: "Supply Temperature"
     preheater_temperature:
       name: "Preheater Temperature"
+    preheater_power:
+      name: "Preheater Power"
     supply_target_temperature:
       name: "Supply Target Temperature"
     exhaust_temperature:

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Pre-heater Active & Power Telemetry Entities (`binary_sensor`, `sensor`):**
+  - Added `preheater_active` (`binary_sensor`, default icon `mdi:heating-coil`) passively decoded from `E4 21` (`From: 99 -> To: 100`) byte `f[27]` bit `2` (`(f[27] & 0x04) != 0`).
+  - Added `preheater_power` (`sensor`, `0..100 %`, default icon `mdi:heating-coil`) passively decoded from `E4 21` (`From: 99 -> To: 100`) byte `f[23]`.
+
 ### Changed
 - Changed project license from MIT to **Apache License 2.0** (`LICENSE`, `README.md`) and added GitHub Sponsor / Buy Me a Coffee link.
 

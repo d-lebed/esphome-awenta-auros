@@ -10,6 +10,7 @@ DEPENDENCIES = ["awenta_auros"]
 
 CONF_COOLING_DEMAND = "cooling_demand"
 CONF_BYPASS_POSITION = "bypass_position"
+CONF_PREHEATER_ACTIVE = "preheater_active"
 CONF_SCHEDULE_MODE = "schedule_mode"
 CONF_CONFIG_AIRING = "config_airing"
 CONF_CONFIG_AWAY = "config_away"
@@ -25,6 +26,9 @@ CONFIG_SCHEMA = cv.Schema(
         ),
         cv.Optional(CONF_BYPASS_POSITION): binary_sensor.binary_sensor_schema(
             icon="mdi:valve",
+        ),
+        cv.Optional(CONF_PREHEATER_ACTIVE): binary_sensor.binary_sensor_schema(
+            icon="mdi:heating-coil",
         ),
         cv.Optional(CONF_SCHEDULE_MODE): binary_sensor.binary_sensor_schema(
             entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
@@ -55,6 +59,7 @@ async def to_code(config: ConfigType) -> None:
     for key in (
         CONF_COOLING_DEMAND,
         CONF_BYPASS_POSITION,
+        CONF_PREHEATER_ACTIVE,
         CONF_SCHEDULE_MODE,
         CONF_CONFIG_AIRING,
         CONF_CONFIG_AWAY,
