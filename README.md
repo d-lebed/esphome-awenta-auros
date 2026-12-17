@@ -306,6 +306,8 @@ sensor:
       name: "Preheater Temperature"
     preheater_power:
       name: "Preheater Power" # Current pre-heater modulation power (0..100 %, E4 21 f[23])
+    secondary_heater_power:
+      name: "Secondary Heater Power" # Current secondary heater modulation power (0..100 %, E4 21 f[24])
     supply_target_temperature:
       name: "Supply Target Temperature"
     exhaust_temperature:
