@@ -149,6 +149,8 @@ sensor:
       name: "Preheater Temperature"
     preheater_power:
       name: "Preheater Power"
+    secondary_heater_power:
+      name: "Secondary Heater Power"
     supply_target_temperature:
       name: "Supply Target Temperature"
     exhaust_temperature:

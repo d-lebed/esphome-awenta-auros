@@ -51,6 +51,7 @@ class AwentaAurosComponent : public Component, public uart::UARTDevice {
   SUB_SENSOR(supply_temperature)
   SUB_SENSOR(preheater_temperature)
   SUB_SENSOR(preheater_power)
+  SUB_SENSOR(secondary_heater_power)
   SUB_SENSOR(supply_target_temperature)
   SUB_SENSOR(exhaust_temperature)
   SUB_SENSOR(extract_temperature)
