@@ -322,7 +322,7 @@ void AwentaAurosComponent::handle_aero_status_(const std::vector<uint8_t> &rx_bu
   if (this->exhaust_fan_speed_sensor_ != nullptr)
     this->exhaust_fan_speed_sensor_->publish_state(exhaust_fan_speed);
   if (this->supply_target_temperature_sensor_ != nullptr)
-    this->supply_target_temperature_sensor_->publish_state(supply_target_temperature);
+    this->supply_target_temperature_sensor_->publish_state(supply_target_temp);
 #endif
 
 #ifdef USE_BINARY_SENSOR
