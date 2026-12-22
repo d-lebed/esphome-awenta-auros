@@ -7,11 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [1.3.0] - 2026-12-22
+
 ### Added
 - **Heater Active & Power Telemetry Entities (`binary_sensor`, `sensor`):**
   - Added `preheater_active` (`binary_sensor`, default icon `mdi:heating-coil`) passively decoded from `E4 21` (`From: 99 -> To: 100`) byte `f[27]` bit `2` (`(f[27] & 0x04) != 0`).
   - Added `preheater_power` (`sensor`, `0..100 %`, default icon `mdi:heating-coil`) passively decoded from `E4 21` (`From: 99 -> To: 100`) byte `f[23]`.
-  - Added `secondary_heater_power` (`sensor`, `0..100 %`, default icon `mdi:heating-coil`) passively decoded from `E4 21` (`From: 99 -> To: 100`) byte `f[24]`.
+  - Added `secondary_heater_power` (`sensor`, `0..100 %`, default icon `mdi:heating-coil`) passively decoded from `E4 21` (`From: 99 -> To: 100`) byte `f[24]` ([#1](https://github.com/d-lebed/esphome-awenta-auros/pull/1), thanks `@domwstarejwsi`).
+- **Verified Hardware:** Added **O3Ozon CWK420** (Compit Aero 4A2 + Compit NANO COLOR) to the tested hardware list in `README.md` ([#1](https://github.com/d-lebed/esphome-awenta-auros/pull/1)).
 
 ### Changed
 - Changed project license from MIT to **Apache License 2.0** (`LICENSE`, `README.md`) and added GitHub Sponsor / Buy Me a Coffee link.
@@ -109,7 +114,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - `sensor`, `binary_sensor`, and `text_sensor` for temperatures, humidity, fan speeds, setpoints, and operating states
   - Protocol and register documentation in `docs/PROTOCOL.md` and `docs/REGISTERS.md` (including NANO COLOR 2 v6.02 `+1` register shift on `160..201`).
 
-[Unreleased]: https://github.com/d-lebed/esphome-awenta-auros/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/d-lebed/esphome-awenta-auros/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/d-lebed/esphome-awenta-auros/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/d-lebed/esphome-awenta-auros/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/d-lebed/esphome-awenta-auros/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/d-lebed/esphome-awenta-auros/compare/v0.5.0...v1.0.0
