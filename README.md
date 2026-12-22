@@ -25,6 +25,9 @@ An ESPHome external component for **Awenta Pro Auros** heat-recovery ventilation
 - **Awenta Pro Auros 305** heat-recovery ventilation unit, which comes factory-equipped with:
   - **Compit Aero 4A2** (`AERO 4A ver.2`) internal controller board (C14 bus address `99`)
   - **Compit NANO COLOR 2** (firmware **v6.02**) built-in touch display panel acting as the C14 bus `Master` (address `41`)
+- **O3Ozon CWK420** heat-recovery ventilation unit equipped with:
+  - **Compit Aero 4A2** (`AERO 4A ver.2`) internal controller board (C14 bus address `99`)
+  - **Compit NANO COLOR** touch display panel acting as the C14 bus `Master` (address `41`)
 
 ### Expected to Work With (Untested)
 Because Awenta Pro and several other Polish HVAC brands use the same OEM **Compit Aero 4A2** controller and **Compit NANO COLOR 2** panel, this component should also be compatible with:
@@ -306,6 +309,8 @@ sensor:
       name: "Preheater Temperature"
     preheater_power:
       name: "Preheater Power" # Current pre-heater modulation power (0..100 %, E4 21 f[23])
+    secondary_heater_power:
+      name: "Secondary Heater Power" # Current secondary heater modulation power (0..100 %, E4 21 f[24])
     supply_target_temperature:
       name: "Supply Target Temperature"
     exhaust_temperature:

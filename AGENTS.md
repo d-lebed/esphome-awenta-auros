@@ -96,7 +96,7 @@ ESPHome's build system loads each platform directory (`climate/`, `fan/`, `numbe
 ## 4. Entity Naming & Category Conventions
 
 - **Live Telemetry & Primary Controls (Default Category):**
-  - Physical measurements from AERO 4A2 (`99`) or NANO COLOR 2 (`41`) room sensors (`room_temperature`, `room_humidity`, `intake_temperature`, `supply_temperature`, `preheater_temperature`, `preheater_power`, `exhaust_temperature`, `extract_temperature`, `*_fan_speed`, `supply_efficiency`, `exhaust_efficiency`, `target_temperature`, `active_fan_speed`, `cooling_demand`, `bypass_position`, `preheater_active`) and primary user controls (`climate`, `fan`, `select`, `switch`, room temperature `number` setpoints, `smooth_fan_speed`).
+  - Physical measurements from AERO 4A2 (`99`) or NANO COLOR 2 (`41`) room sensors (`room_temperature`, `room_humidity`, `intake_temperature`, `supply_temperature`, `preheater_temperature`, `preheater_power`, `secondary_heater_power`, `exhaust_temperature`, `extract_temperature`, `*_fan_speed`, `supply_efficiency`, `exhaust_efficiency`, `target_temperature`, `active_fan_speed`, `cooling_demand`, `bypass_position`, `preheater_active`) and primary user controls (`climate`, `fan`, `select`, `switch`, room temperature `number` setpoints, `smooth_fan_speed`).
 - **Service / Tuning Controls (`entity_category: config`):**
   - Service-level `number` sliders (`preheater_min_temperature`, `supply_fan_speed_1..3`, `supply_fan_airing_speed`, `exhaust_fan_speed_1..3`, `exhaust_fan_airing_speed`).
 - **Read-Back Panel Configuration & Bus Metadata (`entity_category: diagnostic`):**

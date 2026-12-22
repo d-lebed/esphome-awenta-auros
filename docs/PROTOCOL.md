@@ -113,6 +113,7 @@ During normal operation, the NANO COLOR 2 Master (`41`) continuously runs a ~12.
    - `f[18..19]`: Supply target temperature.
    - `f[22]`: Target fan speed (`%`).
    - `f[23]`: Current pre-heater power (`0..100 %`, direct 7-bit integer).
+   - `f[24]`: Current secondary heater power (`0..100 %`, direct 7-bit integer).
    - `f[25]`: Intake fan speed (`%`).
    - `f[26]`: Exhaust fan speed (`%`).
    - `f[27]`: Status flags (bit `2` / `0x04` = Pre-heater active).

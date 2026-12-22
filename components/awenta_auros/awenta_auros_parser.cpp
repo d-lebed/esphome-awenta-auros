@@ -298,6 +298,7 @@ void AwentaAurosComponent::handle_aero_status_(const std::vector<uint8_t> &rx_bu
 
   uint8_t target_fan_speed = rx_buffer[22];
   uint8_t preheater_power = rx_buffer[23];
+  uint8_t secondary_heater_power = rx_buffer[24];
   uint8_t intake_fan_speed = rx_buffer[25];
   uint8_t exhaust_fan_speed = rx_buffer[26];
   bool preheater_active = (rx_buffer[27] & 0x04) != 0;
@@ -312,6 +313,8 @@ void AwentaAurosComponent::handle_aero_status_(const std::vector<uint8_t> &rx_bu
     this->preheater_temperature_sensor_->publish_state(preheater_temp);
   if (this->preheater_power_sensor_ != nullptr)
     this->preheater_power_sensor_->publish_state(preheater_power);
+  if (this->secondary_heater_power_sensor_ != nullptr)
+    this->secondary_heater_power_sensor_->publish_state(secondary_heater_power);
   if (this->target_fan_speed_sensor_ != nullptr)
     this->target_fan_speed_sensor_->publish_state(target_fan_speed);
   if (this->intake_fan_speed_sensor_ != nullptr)
@@ -332,9 +335,9 @@ void AwentaAurosComponent::handle_aero_status_(const std::vector<uint8_t> &rx_bu
 #endif
 
   ESP_LOGD(TAG,
-           "Unparsed aero status bytes: [6..9]=%02X %02X %02X %02X [16..17]=%02X %02X [20..21]=%02X %02X [24]=%02X",
+           "Unparsed aero status bytes: [6..9]=%02X %02X %02X %02X [16..17]=%02X %02X [20..21]=%02X %02X",
            rx_buffer[6], rx_buffer[7], rx_buffer[8], rx_buffer[9], rx_buffer[16], rx_buffer[17],
-           rx_buffer[20], rx_buffer[21], rx_buffer[24]);
+           rx_buffer[20], rx_buffer[21]);
 }
 
 void AwentaAurosComponent::handle_aero_secondary_(const std::vector<uint8_t> &rx_buffer) {
